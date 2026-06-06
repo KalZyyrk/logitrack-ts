@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="TrackingService"
+  targetNamespace="http://www.examples.com/wsdl/TrackingService.wsdl"
+   xmlns="http://schemas.xmlsoap.org/wsdl/"
+   xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+   xmlns:tns="http://www.examples.com/wsdl/TrackingService.wsdl"
+   xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   
+   <message name="GetDriverRequest">
+      <part name="driverId" type="xsd:string"/>
+   </message>
+   <message name="GetDriverResponse">
+      <part name="status" type="xsd:string"/>
+   </message>
+
+   <portType name="Tracking_PortType">
+      <operation name="GetDriverStatus">
+         <input message="tns:GetDriverRequest"/>
+         <output message="tns:GetDriverResponse"/>
+      </operation>
+   </portType>
+
+   <binding name="Tracking_Binding" type="tns:Tracking_PortType">
+      <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+      <operation name="GetDriverStatus">
+         <soap:operation soapAction="GetDriverStatus"/>
+         <input><soap:body use="literal"/></input>
+         <output><soap:body use="literal"/></output>
+      </operation>
+   </binding>
+
+   <service name="Tracking_Service">
+      <port name="Tracking_Port" binding="tns:Tracking_Binding">
+         <soap:address location="http://localhost:3000/soap" />
+      </port>
+   </service>
+
+</definitions>

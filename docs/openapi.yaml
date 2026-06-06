@@ -1,0 +1,55 @@
+openapi: 3.0.3
+info:
+  title: LogiTrack Core REST API
+  description: Spécification des points d'entrée REST pour la gestion des chauffeurs et l'ingestion de coordonnées de la stack LogiTrack.
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000/api/v1
+    description: Serveur Local de Développement (Bun Engine)
+paths:
+  /drivers/{driverId}/location:
+    post:
+      summary: Mettre à jour la position d'un chauffeur
+      description: Ingeste les coordonnées GPS, met à jour le state en mémoire, dispatch l'évenement sur les WebSockets et empile un job dans la MQ.
+      parameters:
+        - name: driverId
+          in: path
+          required: true
+          description: Identifiant unique du chauffeur
+          schema:
+            type: string
+            example: "driver-1"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - lat
+                - lng
+              properties:
+                lat:
+                  type: number
+                  format: float
+                  example: 48.8566
+                lng:
+                  type: number
+                  format: float
+                  example: 2.3522
+      responses:
+        '200':
+          description: Position mise à jour et distribuée avec succès.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "Location updated and queued"
+        '400':
+          description: Payload invalide ou coordonnées manquantes.
